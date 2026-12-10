@@ -508,7 +508,7 @@ function cr(){
  if(!CLIENT_PACKAGES[S.clientSel])S.clientSel='c2';
  const c=cand(S.clientSel)||available[0],p=CLIENT_PACKAGES[c.id];
  if(!c||!p){el.innerHTML='<div class="end"><h1>No client package is ready</h1><p>Complete a sample interview to preview a client package.</p></div>';return}
- const initials=c.name.split(/\\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+ const initials=c.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
  el.innerHTML=`<div class="client-package">
   <header class="client-head"><div><h1>${esc(c.name)}</h1><p class="client-role">${esc(S.job.title)} · ${esc(S.job.client)}</p><p class="client-byline">Prepared by Global Talent Scouts · ${esc(c.stage)}</p></div>
    <div class="client-head-actions"><span class="client-sample">Illustrative demo profile</span><select id="clientCandidate" aria-label="Choose a sample candidate">${available.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)} · ${esc(x.stage)}</option>`).join('')}</select><button class="btn" data-a="clientcopy">Copy client link</button><button class="btn pri" data-a="clientprint">Print package</button></div>
