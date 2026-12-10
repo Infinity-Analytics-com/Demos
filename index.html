@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HireFrame Interviews</title>
+<title>GTS Interview · Video Interviews</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -20,6 +20,12 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+html{scrollbar-color:var(--rule) var(--bg);scrollbar-width:thin}
+html:focus-within{scroll-behavior:smooth}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--rule);border:2px solid var(--bg);border-radius:10px}
+::selection{background:var(--teal);color:var(--on)}
 h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
@@ -28,18 +34,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.pri{background:var(--teal);color:var(--on);border-color:var(--teal)}
 .btn.dng{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
 .btn.dng.solid{background:var(--red);color:#fff}
-.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:1;color:var(--mute);background:var(--panel);border-color:var(--rule);cursor:not-allowed;transform:none}
 .top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:8px max(4vw,24px);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:20}
 .logo{display:flex;align-items:center;gap:14px;margin-right:auto;color:var(--ink)}
 .logo img{display:block;width:auto;height:60px;object-fit:contain}
 .logo-name{font:800 18px/1.1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 .seg{display:flex;border:1px solid var(--rule);border-radius:13px;padding:4px;gap:3px;background:var(--panel)}
-.seg button{min-height:40px;border:0;background:none;border-radius:9px;padding:0 16px;font-weight:700;font-size:13px;cursor:pointer;color:var(--mute);transition:background-color .18s ease,color .18s ease}
+.seg button{min-height:44px;border:0;background:none;border-radius:9px;padding:0 16px;font-weight:700;font-size:13px;cursor:pointer;color:var(--mute);transition:background-color .18s ease,color .18s ease}
 .seg button[aria-pressed=true]{background:var(--teal);color:var(--on)}
 .tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-select,input[type=text],input[type=email],input[type=date],input[type=time],textarea{font-size:15px;border:1px solid var(--rule);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px;transition:border-color .18s ease,box-shadow .18s ease}
-select:focus-visible,input:focus-visible,textarea:focus-visible{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 18%,transparent)}
+select,input[type=text],input[type=email],input[type=date],input[type=time],textarea{font-size:15px;border:1px solid var(--rule);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px;caret-color:var(--teal);transition:border-color .18s ease}
+select:focus-visible,input:focus-visible,textarea:focus-visible{border-color:var(--teal)}
 .badge{background:var(--red);color:#fff;border-radius:20px;font-size:12px;padding:1px 7px;font-weight:700}
 .wrap{max-width:1320px;margin:0 auto;padding:clamp(30px,5vw,68px) max(4vw,24px)}
 .muted{color:var(--mute)}.small{font-size:14px}
@@ -48,14 +54,13 @@ select:focus-visible,input:focus-visible,textarea:focus-visible{border-color:var
 /* candidate */
 .invite{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(360px,.82fr);gap:clamp(32px,6vw,88px);align-items:center;max-width:1180px;margin:0 auto}
 .invite h1{font-size:clamp(34px,4.2vw,54px);letter-spacing:-.035em;margin:10px 0 18px;max-width:19ch}
-.invite>div:first-child>p:not(.muted){max-width:62ch;color:var(--mute);font-size:17px;line-height:1.7}
-.invite .muted.small:first-child{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
-.invite .muted.small:first-child::before{content:"";width:24px;height:2px;background:var(--amb)}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:30px 0;border:1px solid var(--rule);border-radius:16px;background:light-dark(#fff,#142219);overflow:hidden}
-.facts div{background:transparent;padding:16px 14px;border-right:1px solid var(--rule);font-size:12px;color:var(--mute);font-weight:600}
+.invite>div:first-child>p:not(.muted):not(.invite-meta){max-width:62ch;color:var(--mute);font-size:17px;line-height:1.7}
+.invite-meta{font-size:13px;font-weight:600;color:var(--mute);margin:-5px 0 16px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:28px 0;padding:16px 0;border-block:1px solid var(--rule)}
+.facts div{background:transparent;padding:4px 12px 4px 0;margin-right:12px;border-right:1px solid var(--rule);font-size:12px;color:var(--mute);font-weight:600}
 .facts div:last-child{border-right:0}
-.facts b{display:block;font:700 clamp(21px,2.2vw,27px) "Libre Caslon Text",serif;color:var(--ink);margin-bottom:2px}
-.rules{padding:clamp(22px,3vw,34px);border-top:3px solid var(--teal);border-radius:18px}
+.facts b{display:block;font:800 clamp(18px,1.8vw,22px)/1.2 "Plus Jakarta Sans",Inter,sans-serif;color:var(--ink);margin-bottom:3px;font-variant-numeric:tabular-nums}
+.rules{padding:clamp(22px,3vw,34px);border-radius:18px}
 .rules h3{font:700 20px/1.2 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin-bottom:18px}
 .rules ol{padding-left:22px;margin:0 0 20px;color:var(--mute)}
 .rules li{margin:10px 0;padding-left:4px;line-height:1.55}
@@ -114,7 +119,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .rhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px;padding:24px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:18px}
 .rhead h1{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em}
 .tabs{display:flex;gap:4px;border:1px solid var(--rule);border-radius:14px;background:light-dark(#fff,#142219);padding:5px;margin-bottom:26px;overflow-x:auto}
-.tabs button{flex:none;min-height:42px;padding:0 16px;border:0;background:none;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:0;background:none;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;transition:background-color .18s ease,color .18s ease}
 .tabs button[aria-selected=true]{color:var(--on);background:var(--teal)}
 .strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .strip button{min-height:58px;border:1px solid var(--rule);background:light-dark(#fff,#142219);border-radius:13px;padding:7px 14px;cursor:pointer;text-align:left;font-size:12px;color:var(--mute);font-weight:700;transition:border-color .18s ease,background-color .18s ease}
@@ -124,7 +129,7 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .p-In-progress{background:var(--abg);color:var(--amb)}
 .p-Completed,.p-Live-done{background:var(--tbg);color:var(--teal)}
 .p-Forfeited{background:var(--rbg);color:var(--red)}
-.p-Live-scheduled{background:transparent;box-shadow:inset 0 0 0 1px var(--teal);color:var(--teal)}
+.p-Live-scheduled{background:transparent;border:1px solid var(--teal);color:var(--teal)}
 .p-Shortlisted{background:var(--teal);color:var(--on)}
 .p-Rejected{text-decoration:line-through}
 .sd{display:flex;gap:4px;align-items:center}
@@ -166,7 +171,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 .clist button[aria-current=true]{background:var(--tbg)}
 .mail>button:hover{background:var(--panel)}
 .field span{color:var(--mute)}
-.end .seal{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--teal) 20%,transparent)}
+.end .seal{border:1px solid color-mix(in srgb,var(--teal) 28%,var(--rule))}
 #toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:50;max-width:min(380px,calc(100vw - 32px))}
 .toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:in .25s ease-out}
 @keyframes in{from{transform:translateY(10px);opacity:0}}
@@ -179,7 +184,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 @media(max-width:980px){.invite{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:30px}.facts div{padding:14px 10px}}
 @media(max-width:860px){.invite,.iv,.rv,.set,.decide{grid-template-columns:minmax(0,1fr)}.invite{max-width:680px;gap:24px}.invite h1{max-width:22ch}.facts{grid-template-columns:repeat(4,minmax(0,1fr))}.ans{grid-template-columns:minmax(0,1fr)}.clist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 @media(max-width:720px){.top{gap:10px;padding-inline:16px}.logo{margin-right:auto;gap:10px}.logo img{height:48px}.logo-name{font-size:16px}.tools{width:100%;justify-content:flex-start}.wrap{padding:30px 20px}.rhead{padding:20px}.tabs{margin-bottom:20px}}
-@media(max-width:600px){.invite h1{font-size:36px}.invite>div:first-child>p:not(.muted){font-size:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.tiles{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:28px minmax(0,1fr) 44px}.qrow .qs{grid-column:2/3}.tools label{flex:1}
+@media(max-width:600px){.invite h1{font-size:36px}.invite>div:first-child>p:not(.muted):not(.invite-meta){font-size:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.tiles{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:28px minmax(0,1fr) 44px}.qrow .qs{grid-column:2/3}.tools label{flex:1}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.fu div{align-items:flex-start}.fu div span{flex-basis:100%}.strip{gap:6px}.strip button{padding-inline:10px}.tabs button{padding-inline:12px;font-size:13px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -234,7 +239,7 @@ const S={view:'candidate',tab:'pipeline',speed:1,filter:'All',search:'',sel:'c2'
 };
 const cand=id=>S.cands.find(c=>c.id===id);
 const nq=()=>S.questions.length;
-const body=(c,line)=>`Hi ${S.job.recruiter.split(' ')[0]},\n\n${line}\n\nCandidate: ${c.name} (${c.email})\nRole: ${S.job.title}, ${S.job.client}\nInterview type: ${c.mode}\nStage now: ${c.stage}\nAnswers submitted: ${c.answers.length} of ${nq()}\n\nOpen HireFrame → Pipeline to follow up.\n\nHireFrame notifications`;
+const body=(c,line)=>`Hi ${S.job.recruiter.split(' ')[0]},\n\n${line}\n\nCandidate: ${c.name} (${c.email})\nRole: ${S.job.title}, ${S.job.client}\nInterview type: ${c.mode}\nStage now: ${c.stage}\nAnswers submitted: ${c.answers.length} of ${nq()}\n\nOpen GTS Interview → Pipeline to follow up.\n\nGTS Interview notifications`;
 function mail(kind,subject,text,to){
   const toRec=!to;
   if(toRec&&kind!=='digest'&&kind!=='manual'&&!S.settings[kind])return;
@@ -339,8 +344,8 @@ function rc(){
   const live=c.mode==='Live';
   if(p==='invite'){
     el.innerHTML=`<div class="invite"><div>
-      <p class="muted small">Invitation for ${esc(c.name)} · sample candidate and company</p>
       <h1>${esc(S.job.client)} invites you to a ${live?'live video interview':'video interview'} for ${esc(S.job.title)}</h1>
+      <p class="invite-meta">Demo invitation · ${esc(c.name)} · ${esc(S.job.client)}</p>
       <p>${live?`You'll meet ${esc(S.job.recruiter)} on a video call on <b>${esc(c.live||'Wed 2 Dec, 10:00')}</b> (Bogotá time). Join from this page a few minutes early.`:`Answer ${n} questions on camera, in your own time, before <b>Fri 4 Dec</b>. Each question appears on screen, you get a short time to prepare, and then you record your answer.`}</p>
       ${live?'':`<div class="facts"><div><b>${n}</b>questions</div><div><b>${[...new Set(S.questions.map(x=>x.limit/60))].join('–')} min</b>per answer</div><div><b>${S.questions[0].prep}s</b>to prepare</div><div><b>2</b>attempts each</div></div>`}
       <p class="small muted">Invitation type for this demo</p>
@@ -500,19 +505,19 @@ const A={
   nextq:()=>{R.liveQ=Math.min(nq()-1,R.liveQ+1);rc()},
   mic:()=>{R.mic=!R.mic;if(R.real)R.stream.getAudioTracks().forEach(t=>t.enabled=R.mic);rc()},
   camt:()=>{R.cam=!R.cam;if(R.real)R.stream.getVideoTracks().forEach(t=>t.enabled=R.cam);rc()},
-  endlive:()=>{clearInterval(R.liveTimer);const c=me();c.stage='Live done';c.note=`Live call finished (${fmtT(Math.floor((now()-R.liveStart)/1000))})`;c.last=now();R.phase='livedone';mail('stage',`${c.name} finished the live interview`,body(c,`The live call with ${c.name} has ended. Add your rating in HireFrame.`));rc()},
+  endlive:()=>{clearInterval(R.liveTimer);const c=me();c.stage='Live done';c.note=`Live call finished (${fmtT(Math.floor((now()-R.liveStart)/1000))})`;c.last=now();R.phase='livedone';mail('stage',`${c.name} finished the live interview`,body(c,`The live call with ${c.name} has ended. Add your rating in GTS Interview.`));rc()},
   tab:v=>{S.tab=v;if(v==='email')S.unread=0;rr();refresh()},
   filter:v=>{S.filter=v;rr()},
-  remind:(v,id)=>{const c=cand(id);c.reminded=now();mail('manual',`Reminder: your video interview for ${S.job.title}`,`Hi ${c.name.split(' ')[0]},\n\nThis is a friendly reminder to complete your HireFrame video interview for ${S.job.title} at ${S.job.client}. ${c.answers.length?`You have submitted ${c.answers.length} of ${nq()} answers so far.`:'You can start any time before Fri 4 Dec.'}\n\nRemember: each answer allows 2 attempts.\n\n${S.job.recruiter}`,c.email);toast('Reminder queued to '+c.name);rr()},
+  remind:(v,id)=>{const c=cand(id);c.reminded=now();mail('manual',`Reminder: your GTS Interview for ${S.job.title}`,`Hi ${c.name.split(' ')[0]},\n\nThis is a friendly reminder to complete your GTS Interview for ${S.job.title} at ${S.job.client}. ${c.answers.length?`You have submitted ${c.answers.length} of ${nq()} answers so far.`:'You can start any time before Fri 4 Dec.'}\n\nRemember: each answer allows 2 attempts.\n\n${S.job.recruiter}`,c.email);toast('Reminder queued to '+c.name);rr()},
   review:(v,id)=>{S.sel=id;S.tab='review';rr();window.scrollTo(0,0)},
   sel:(v,id)=>{S.sel=id;rr()},
   star:v=>{const c=cand(S.sel);c.rating=+v;c.note=`Rated ${v} of 5`;rr()},
   setstage:v=>{const c=cand(S.sel);stageChange(c,v,v==='Shortlisted'?`${c.name} was shortlisted by ${S.job.recruiter}.`:`${c.name} was not taken forward.`)},
-  sched:()=>{const c=cand(S.sel);modal({title:'Schedule a live interview with '+c.name,html:'<label class="field"><span>Date</span><input type="date" id="ld" value="2026-12-02"></label><label class="field"><span>Time (Bogotá)</span><input type="time" id="lt" value="10:00"></label>',ok:'Schedule and invite',onOk:m=>{const d=m.querySelector('#ld').value,t=m.querySelector('#lt').value;if(!d||!t)return false;const dt=new Date(d+'T'+t);c.mode='Live';c.live=dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+t;mail('manual',`Invitation: live interview for ${S.job.title}`,`Hi ${c.name.split(' ')[0]},\n\nYou're invited to a live video interview with ${S.job.recruiter} on ${c.live} (Bogotá time). Join from your HireFrame link.\n\n${S.job.client}`,c.email);stageChange(c,'Live scheduled',`Live interview booked for ${c.live}.`);toast('Live interview scheduled and invite queued')}})},
+  sched:()=>{const c=cand(S.sel);modal({title:'Schedule a live interview with '+c.name,html:'<label class="field"><span>Date</span><input type="date" id="ld" value="2026-12-02"></label><label class="field"><span>Time (Bogotá)</span><input type="time" id="lt" value="10:00"></label>',ok:'Schedule and invite',onOk:m=>{const d=m.querySelector('#ld').value,t=m.querySelector('#lt').value;if(!d||!t)return false;const dt=new Date(d+'T'+t);c.mode='Live';c.live=dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+t;mail('manual',`Invitation: live interview for ${S.job.title}`,`Hi ${c.name.split(' ')[0]},\n\nYou're invited to a live video interview with ${S.job.recruiter} on ${c.live} (Bogotá time). Join from your GTS Interview link.\n\n${S.job.client}`,c.email);stageChange(c,'Live scheduled',`Live interview booked for ${c.live}.`);toast('Live interview scheduled and invite queued')}})},
   addq:()=>{S.questions.push({text:'New question',limit:120,prep:30});rr()},
   delq:v=>{S.questions.splice(+v,1);rr()},
   openmail:v=>{S.open=S.open===v?null:v;rr()},
-  digest:()=>{const lines=STAGES.map(s=>`  ${s}: ${S.cands.filter(c=>c.stage===s).length}`).join('\n');const fu=followups().map(x=>`  • ${x.c.name}: ${x.why}`).join('\n')||'  Nothing to chase.';mail('digest',`Daily pipeline digest: ${S.job.title}`,`Good morning ${S.job.recruiter.split(' ')[0]},\n\nWhere your ${S.cands.length} candidates stand:\n${lines}\n\nFollow up today:\n${fu}\n\nHireFrame notifications`)}
+  digest:()=>{const lines=STAGES.map(s=>`  ${s}: ${S.cands.filter(c=>c.stage===s).length}`).join('\n');const fu=followups().map(x=>`  • ${x.c.name}: ${x.why}`).join('\n')||'  Nothing to chase.';mail('digest',`Daily pipeline digest: ${S.job.title}`,`Good morning ${S.job.recruiter.split(' ')[0]},\n\nWhere your ${S.cands.length} candidates stand:\n${lines}\n\nFollow up today:\n${fu}\n\nGTS Interview notifications`)}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b.dataset.id)});
 document.addEventListener('change',e=>{const t=e.target;
