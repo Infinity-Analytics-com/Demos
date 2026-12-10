@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HireFrame Interviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, fair, trustworthy hiring product: clear rules, no surprises for the candidate
+   IDEA: a film frame / interview booth: the camera frame is the hero, a countdown ring keeps time
+   PICTURE: the live camera stage with ring timer and attempt badge; for recruiters, the pipeline table with submission dots
+   COLOUR and TYPE: white, ink, one deep teal; amber and red only for time and attempts. Libre Caslon titles + Inter
+   LAYOUT: top bar with view switch; candidate = one focused booth; recruiter = tabs (pipeline, review, setup, email alerts) */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--panel:light-dark(#f3f6f6,#142024);--ink:light-dark(#14161a,#e8eeee);--mute:light-dark(#596168,#9aa7a9);
+--rule:light-dark(#dde2e3,#27363b);--teal:light-dark(#0b5d63,#4fb3b0);--on:light-dark(#ffffff,#071113);--tbg:light-dark(#e2efee,#123236);
+--red:light-dark(#c42a1e,#ff6d60);--rbg:light-dark(#fbe8e6,#3a1814);--amb:light-dark(#9a5600,#f1b456);--abg:light-dark(#fbf0de,#33270f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn:hover{border-color:var(--teal)}
+.btn.pri{background:var(--teal);color:var(--on);border-color:var(--teal)}
+.btn.dng{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.btn.dng.solid{background:var(--red);color:#fff}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px max(4vw,16px);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:20}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Libre Caslon Text",serif;margin-right:auto}
+.seg{display:flex;border:1px solid var(--rule);border-radius:12px;padding:3px;gap:3px}
+.seg button{min-height:38px;border:0;background:none;border-radius:9px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--on)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,input[type=text],input[type=email],input[type=date],input[type=time],textarea{font-size:16px;border:1px solid var(--rule);background:var(--bg);border-radius:9px;padding:8px 10px;min-height:44px}
+.badge{background:var(--red);color:#fff;border-radius:20px;font-size:12px;padding:1px 7px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.muted{color:var(--mute)}.small{font-size:14px}
+.card{border:1px solid var(--rule);border-radius:16px;background:var(--bg)}
+.panel{background:var(--panel);border-radius:16px}
+/* candidate */
+.invite{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.invite h1{font-size:clamp(30px,4vw,46px);margin:8px 0 14px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.facts div{background:var(--panel);border-radius:12px;padding:12px}
+.facts b{display:block;font:700 26px "Libre Caslon Text",serif}
+.rules{padding:22px}.rules h3{font-size:20px;margin-bottom:10px}
+.rules ol{padding-left:20px;margin:0 0 16px}.rules li{margin:6px 0}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:14px 0}
+.agree input{width:22px;height:22px;margin-top:2px;accent-color:var(--teal)}
+.mode{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.stage{position:relative;aspect-ratio:16/9;background:#16262a;border-radius:16px;overflow:hidden}
+.cam,.stage>video,.ph{position:absolute;inset:0;width:100%;height:100%}
+.cam video,.cam canvas{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+.stage>video{object-fit:contain;background:#000}
+.ov{position:absolute;inset:12px 12px auto 12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.chip{background:rgba(10,16,18,.72);color:#fff;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600}
+.chip.rec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b2f;margin-right:7px;animation:bl 1s infinite}
+.chip.last{background:#b3261e}
+@keyframes bl{50%{opacity:.2}}
+.ph{display:grid;place-items:center;color:#cfe;text-align:center;padding:20px;background:linear-gradient(160deg,#21393e,#0f1c1f)}
+.iv{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.side{padding:22px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:22px;height:6px;border-radius:3px;background:var(--rule)}
+.dots i.d{background:var(--teal)}.dots i.c{background:var(--amb)}
+.qtext{font-size:clamp(22px,2.4vw,28px);margin:14px 0 18px}
+.timer{display:flex;align-items:center;gap:16px;margin:6px 0 10px}
+.ringw{position:relative;width:118px;height:118px;flex:none}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringw circle{fill:none;stroke-width:9}
+#ring{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset .3s linear,stroke .3s}
+#tnum{position:absolute;inset:0;display:grid;place-items:center;font:700 28px Inter;font-variant-numeric:tabular-nums}
+.warn{background:var(--abg);color:var(--amb);border-radius:12px;padding:10px 14px;font-weight:600;font-size:15px;margin-bottom:14px}
+.warn.r{background:var(--rbg);color:var(--red)}
+.meter{height:10px;background:var(--rule);border-radius:6px;overflow:hidden;margin:8px 0 16px}
+.meter i{display:block;height:100%;width:0;background:var(--teal);transition:width .08s}
+.checks{list-style:none;padding:0;margin:0 0 18px}.checks li{padding:8px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px}
+.ok{color:var(--teal);font-weight:600}
+.end{max-width:720px;margin:0 auto;text-align:center;padding:30px 0}
+.end h1{font-size:clamp(30px,4vw,44px);margin:14px 0}
+.seal{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:0 auto;background:var(--tbg);color:var(--teal)}
+.seal.r{background:var(--rbg);color:var(--red)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.tile{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#1b2e32}
+.tile .tname{position:absolute;left:10px;bottom:10px}
+.av{position:absolute;inset:0;display:grid;place-items:center}
+.av span{width:110px;height:110px;border-radius:50%;background:#0b5d63;color:#fff;display:grid;place-items:center;font:700 38px "Libre Caslon Text",serif}
+.spk{position:absolute;right:12px;bottom:14px;display:flex;gap:3px;align-items:flex-end;height:20px}
+.spk i{width:4px;background:#7fe0d9;border-radius:2px;animation:sp .9s infinite ease-in-out}
+.spk i:nth-child(2){animation-delay:.2s}.spk i:nth-child(3){animation-delay:.4s}
+@keyframes sp{0%,100%{height:5px}50%{height:20px}}
+.tile.off .cam{visibility:hidden}
+/* recruiter */
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.rhead h1{font-size:clamp(28px,3.4vw,40px)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--rule);margin-bottom:22px;overflow-x:auto}
+.tabs button{flex:none;min-height:46px;padding:0 16px;border:0;background:none;font-weight:600;font-size:15px;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--teal)}
+.strip{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.strip button{min-height:44px;border:1px solid var(--rule);background:var(--bg);border-radius:12px;padding:4px 14px;cursor:pointer;text-align:left;font-size:13px;color:var(--mute);font-weight:600}
+.strip button b{display:block;font:700 22px Inter;color:var(--ink)}
+.strip button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.pill{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap;background:var(--panel);color:var(--mute)}
+.p-In-progress{background:var(--abg);color:var(--amb)}
+.p-Completed,.p-Live-done{background:var(--tbg);color:var(--teal)}
+.p-Forfeited{background:var(--rbg);color:var(--red)}
+.p-Live-scheduled{background:transparent;box-shadow:inset 0 0 0 1px var(--teal);color:var(--teal)}
+.p-Shortlisted{background:var(--teal);color:var(--on)}
+.p-Rejected{text-decoration:line-through}
+.sd{display:flex;gap:4px;align-items:center}
+.sd i{width:20px;height:20px;border-radius:50%;border:2px solid var(--rule);display:grid;place-items:center;font:700 11px Inter;font-style:normal;color:var(--on)}
+.sd i.y{background:var(--teal);border-color:var(--teal)}
+.sd i.x{background:var(--red);border-color:var(--red);color:#fff}
+.fu{display:grid;gap:8px;margin-bottom:26px}
+.fu div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--panel)}
+.fu div span{margin-right:auto}
+h2.sec{font-size:22px;margin:0 0 12px}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.rv{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px}
+.clist{display:grid;gap:6px;align-content:start}
+.clist button{text-align:left;border:1px solid var(--rule);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.clist button[aria-current=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ans .card{overflow:hidden}.ans .stage{border-radius:0}
+.ans .body{padding:12px 14px}
+.stars{display:flex;gap:2px}.stars button{border:0;background:none;font-size:28px;cursor:pointer;color:var(--rule);min-width:40px;min-height:44px}
+.stars button.on{color:var(--amb)}
+.decide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:18px;margin-top:18px;align-items:start}
+textarea{width:100%;min-height:90px;resize:vertical}
+.qrow{display:grid;grid-template-columns:34px minmax(0,1fr) 130px 120px 44px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.qrow textarea{min-height:60px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start}
+.tog{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--rule)}
+.tog input{width:22px;height:22px;accent-color:var(--teal);margin-top:2px;flex:none}
+.mail{border-bottom:1px solid var(--rule)}
+.mail>button{width:100%;text-align:left;border:0;background:none;padding:12px 4px;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+.mail pre{white-space:pre-wrap;font:14px/1.6 Inter;background:var(--panel);border-radius:10px;padding:14px;margin:0 0 12px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+#toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:50;max-width:min(380px,calc(100vw - 32px))}
+.toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:in .25s ease-out}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+#modal{position:fixed;inset:0;background:rgba(5,10,12,.55);display:grid;place-items:center;z-index:60;padding:16px}
+#modal[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:18px;padding:24px;max-width:460px;width:100%}
+.mbox h3{font-size:22px;margin-bottom:10px}.mact{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.field{display:grid;gap:4px;margin:10px 0}.field span{font-size:14px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:860px){.invite,.iv,.rv,.set,.decide{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ans{grid-template-columns:minmax(0,1fr)}.clist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:28px minmax(0,1fr) 44px}.qrow .qs{grid-column:2/3}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1.5" y="1.5" width="27" height="27" rx="7" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 9.5v11l9-5.5z" fill="#0b5d63"/></svg>HireFrame</div>
+  <div class="seg" role="group" aria-label="View">
+    <button id="vC" aria-pressed="true" data-a="view" data-v="candidate">Candidate view</button>
+    <button id="vR" aria-pressed="false" data-a="view" data-v="rec">Recruiter view</button>
+  </div>
+  <div class="tools">
+    <label class="small muted">Demo timers <select id="speed" aria-label="Demo timer speed"><option value="1">Real time</option><option value="10">10× faster</option></select></label>
+    <button class="btn sm" data-a="inbox" id="inboxBtn">Email alerts <span class="badge" id="unread" hidden>0</span></button>
+  </div>
+</header>
+<main>
+  <section id="cand" class="wrap"></section>
+  <section id="rec" class="wrap" hidden></section>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal" hidden></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>Date.now(),M=60000,H=60*M,D=24*H;
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.max(0,s)%60).padStart(2,'0');
+const ago=t=>{const d=now()-t;return d<M?'just now':d<H?Math.round(d/M)+' min ago':d<D?Math.round(d/H)+' h ago':Math.round(d/D)+' d ago'};
+const STAGES=['Invited','In progress','Completed','Forfeited','Live scheduled','Live done','Shortlisted','Rejected'];
+const cls=s=>'p-'+s.replace(/\W+/g,'-');
+const ans=(n,att=[])=>Array.from({length:n},(_,i)=>({q:i,attempt:att[i]||1,dur:[96,152,88,141][i],at:now()-(n-i)*9*M-H,url:null}));
+const S={view:'candidate',tab:'pipeline',speed:1,filter:'All',search:'',sel:'c2',unread:2,open:null,
+ job:{title:'Logistics Data Analyst',client:'Andes Freight Co.',recruiter:'Laura Pineda'},
+ questions:[
+  {text:'Tell us about yourself and why this role interests you.',limit:120,prep:30},
+  {text:'Describe a time you used data to fix a delivery or supply problem. What was the result?',limit:180,prep:30},
+  {text:'A key shipment is late and the client is upset. Walk us through your first hour.',limit:120,prep:30},
+  {text:'Which tools do you use for reporting, and how do you make sure your numbers are right?',limit:180,prep:30}],
+ settings:{to:'talent@andesfreight.example',answer:true,complete:true,forfeit:true,stage:true,digest:true},
+ cands:[
+  {id:'c1',name:'María Gómez',email:'maria.gomez@mail.example',stage:'Invited',last:now()-3*H,note:'Invite sent'},
+  {id:'c2',name:'Andrés Rojas',email:'andres.rojas@mail.example',stage:'Completed',answers:ans(4,[1,2,1,1]),last:now()-H,note:'All 4 answers in'},
+  {id:'c3',name:'Valentina Cruz',email:'v.cruz@mail.example',stage:'In progress',answers:ans(2),last:now()-25*M,note:'Paused before question 3'},
+  {id:'c4',name:'Daniel Ortiz',email:'d.ortiz@mail.example',stage:'Forfeited',answers:ans(2,[1,2]),last:now()-D,note:'Final attempt on question 3 not submitted'},
+  {id:'c5',name:'Camila Herrera',email:'camila.h@mail.example',stage:'Shortlisted',answers:ans(4),last:now()-2*D,rating:5,notes:'Clear, structured answers. Strong on reporting.'},
+  {id:'c6',name:'Santiago Mejía',email:'s.mejia@mail.example',stage:'Invited',last:now()-2*D,note:'Invite not opened yet'},
+  {id:'c7',name:'Isabela Torres',email:'isa.torres@mail.example',mode:'Live',stage:'Live scheduled',last:now()-5*H,live:'Wed 2 Dec, 10:00',note:'Live call booked'},
+  {id:'c8',name:'Juan Pablo Vargas',email:'jp.vargas@mail.example',stage:'Rejected',answers:ans(4,[2,1,1,2]),last:now()-3*D,rating:2,notes:'Answers ran short on examples.'}
+ ].map(c=>Object.assign({mode:'One-way',answers:[],rating:0,notes:'',note:'',reminded:0,live:''},c)),
+ emails:[]
+};
+const cand=id=>S.cands.find(c=>c.id===id);
+const nq=()=>S.questions.length;
+const body=(c,line)=>`Hi ${S.job.recruiter.split(' ')[0]},\n\n${line}\n\nCandidate: ${c.name} (${c.email})\nRole: ${S.job.title}, ${S.job.client}\nInterview type: ${c.mode}\nStage now: ${c.stage}\nAnswers submitted: ${c.answers.length} of ${nq()}\n\nOpen HireFrame → Pipeline to follow up.\n\nHireFrame notifications`;
+function mail(kind,subject,text,to){
+  const toRec=!to;
+  if(toRec&&kind!=='digest'&&kind!=='manual'&&!S.settings[kind])return;
+  S.emails.unshift({id:'m'+Math.random().toString(36).slice(2,8),to:to||S.settings.to,subject,body:text,at:now(),kind,toRec});
+  if(toRec){S.unread++;toast('Email alert queued to '+S.settings.to+': '+subject)}
+  refresh();
+}
+[['answer','Valentina Cruz submitted answer 2 of 4',cand('c3'),'Valentina Cruz submitted her answer to question 2 (attempt 1).',25*M],
+ ['complete','Andrés Rojas completed the video interview',cand('c2'),'Andrés Rojas submitted all 4 answers. Ready for review.',H]].forEach(([k,s,c,l,t])=>S.emails.push({id:k,to:S.settings.to,subject:s,body:body(c,l),at:now()-t,kind:k,toRec:true}));
+
+/* ---------- toasts & modal ---------- */
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;$('#toasts').append(d);setTimeout(()=>d.remove(),4200)}
+function modal({title,html,ok='Confirm',danger=false,onOk}){
+  const m=$('#modal');
+  m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">${esc(title)}</h3><div>${html}</div><div class="mact"><button class="btn" data-x>Cancel</button><button class="btn ${danger?'dng solid':'pri'}" data-ok>${esc(ok)}</button></div></div>`;
+  m.hidden=false;
+  m.querySelector('[data-x]').onclick=()=>{m.hidden=true};
+  m.querySelector('[data-ok]').onclick=()=>{if(onOk&&onOk(m)===false)return;m.hidden=true};
+  m.querySelector('[data-ok]').focus();
+}
+
+/* ---------- camera ---------- */
+const R={phase:'invite',qi:0,attempt:1,t:0,total:0,gen:0,ticker:null,url:null,rec:null,chunks:[],stream:null,real:false,level:0,sim:null,dur:0,liveQ:0,liveStart:0,liveTimer:null,mic:true,cam:true,ref:''};
+const camBox=document.createElement('div');camBox.className='cam';
+async function startCam(){
+  if(R.stream||R.sim){rc();return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    R.stream=st;R.real=true;
+    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.autoplay=true;v.srcObject=st;camBox.replaceChildren(v);v.play().catch(()=>{});
+    try{const ac=new AudioContext(),an=ac.createAnalyser();ac.createMediaStreamSource(st).connect(an);const a=new Uint8Array(an.fftSize);R.an=()=>{an.getByteTimeDomainData(a);let s=0;for(const x of a)s+=(x-128)**2;return Math.min(1,Math.sqrt(s/a.length)/30)}}catch(e){}
+  }catch(e){
+    R.real=false;const c=document.createElement('canvas');c.width=640;c.height=360;R.sim=c;camBox.replaceChildren(c);
+    try{R.stream=c.captureStream(24)}catch(err){R.stream=null}
+  }
+  rc();
+}
+function drawSim(t){
+  const x=R.sim.getContext('2d'),W=640,Hh=360,b=Math.sin(t/900)*3;
+  const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#35545a');g.addColorStop(1,'#14252a');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+  x.fillStyle='rgba(255,255,255,.07)';x.fillRect(430,46,160,110);x.fillStyle='rgba(255,255,255,.05)';x.fillRect(50,90,130,8);x.fillRect(64,60,18,30);x.fillRect(90,70,14,20);
+  x.fillStyle='#0b5d63';x.beginPath();x.ellipse(320,392+b,175,120,0,Math.PI,0);x.fill();
+  x.fillStyle='#e9e4da';x.beginPath();x.moveTo(292,276+b);x.lineTo(320,312+b);x.lineTo(348,276+b);x.fill();
+  x.fillStyle='#c79a7c';x.fillRect(298,222+b,44,52);x.beginPath();x.ellipse(320,176+b,60,72,0,0,Math.PI*2);x.fill();
+  x.fillStyle='#2a1d17';x.beginPath();x.ellipse(320,138+b,66,50,0,Math.PI,0);x.fill();x.fillRect(254,138+b,13,58);x.fillRect(373,138+b,13,58);
+  const blink=(t%4200)<130;x.beginPath();x.ellipse(298,176+b,5,blink?.8:5,0,0,7);x.ellipse(342,176+b,5,blink?.8:5,0,0,7);x.fill();
+  x.fillStyle='#7a3b33';x.beginPath();x.ellipse(320,214+b,14,2+R.level*9,0,0,7);x.fill();
+  x.save();x.scale(-1,1);x.fillStyle='rgba(255,255,255,.75)';x.font='600 15px Inter, sans-serif';x.fillText('Simulated camera (this preview blocks webcams)',-W+16,Hh-16);x.restore();
+}
+function frame(t){
+  if(R.an)R.level=R.an();else R.level=R.phase==='rec'||R.phase==='live'?.3+.5*Math.abs(Math.sin(t/150)*Math.sin(t/520)):.08+.05*Math.abs(Math.sin(t/400));
+  if(R.sim)drawSim(t);
+  const l=$('#lvl');if(l)l.style.width=Math.round(R.level*100)+'%';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- timers ---------- */
+const C=2*Math.PI*52;
+function clearTick(){R.gen++;clearTimeout(R.ticker)}
+function tick(onZero){clearTick();const g=R.gen;const step=()=>{R.ticker=setTimeout(()=>{if(g!==R.gen)return;R.t=Math.max(0,R.t-1);updTimer();if(R.t<=0){onZero();return}step()},1000/S.speed)};step()}
+function updTimer(){
+  const n=$('#tnum');if(n)n.textContent=fmtT(R.t);
+  const r=$('#ring');if(r){const f=R.total?R.t/R.total:0;r.style.strokeDashoffset=String(C*(1-f));r.style.stroke=f<.15?'var(--red)':f<.35?'var(--amb)':'var(--teal)'}
+}
+
+/* ---------- candidate flow ---------- */
+const me=()=>cand('c1');
+const q=()=>S.questions[R.qi];
+function startPrep(){R.phase='prep';R.total=R.t=q().prep;rc();tick(startRec)}
+function startRec(){
+  R.phase='rec';R.total=R.t=q().limit;R.chunks=[];R.url=null;R.rec=null;
+  try{if(R.stream&&window.MediaRecorder){const mr=new MediaRecorder(R.stream);mr.ondataavailable=e=>{if(e.data&&e.data.size)R.chunks.push(e.data)};mr.onstop=()=>{if(R.chunks.length){R.url=URL.createObjectURL(new Blob(R.chunks,{type:mr.mimeType||'video/webm'}));const pv=$('#pv');if(pv)pv.src=R.url}};mr.start();R.rec=mr}}catch(e){R.rec=null}
+  rc();tick(stopRec);
+}
+function stopRec(){
+  R.dur=R.total-R.t;if(R.dur<1)R.dur=1;
+  try{if(R.rec&&R.rec.state==='recording')R.rec.stop()}catch(e){}
+  R.phase='review';R.total=R.t=60;rc();tick(reviewExpired);
+}
+function reviewExpired(){
+  const c=me();
+  if(R.attempt===1){R.attempt=2;toast('Attempt 1 was not submitted in time. Your next recording is your final attempt.');c.note=`Attempt 1 not submitted on question ${R.qi+1}`;c.last=now();mail('stage',`${c.name} missed attempt 1 on question ${R.qi+1}`,body(c,`${c.name} did not submit attempt 1 for question ${R.qi+1}. They are now on their final attempt.`));startPrep()}
+  else forfeit(`Final attempt on question ${R.qi+1} not submitted before time ran out`);
+}
+function submit(){
+  clearTick();const c=me();
+  c.answers.push({q:R.qi,attempt:R.attempt,dur:R.dur,at:now(),url:R.url});c.last=now();c.stage='In progress';c.note=`Answer ${R.qi+1} submitted on attempt ${R.attempt}`;
+  mail('answer',`${c.name} submitted answer ${R.qi+1} of ${nq()}`,body(c,`${c.name} submitted the answer to question ${R.qi+1} on attempt ${R.attempt} of 2 (length ${fmtT(R.dur)}).`));
+  if(R.qi+1>=nq()){c.stage='Completed';c.note=`All ${nq()} answers in`;R.phase='done';R.ref='HF-'+Math.floor(100000+Math.random()*899999);mail('complete',`${c.name} completed the video interview`,body(c,`${c.name} submitted all ${nq()} answers. The interview is ready for your review.`));rc()}
+  else{R.qi++;R.attempt=1;toast('Answer submitted. Next question coming up.');startPrep()}
+}
+function forfeit(reason){
+  clearTick();try{if(R.rec&&R.rec.state==='recording')R.rec.stop()}catch(e){}
+  const c=me();c.stage='Forfeited';c.note=reason;c.last=now();R.phase='forfeit';R.reason=reason;
+  mail('forfeit',`${c.name}: interview closed, final attempt not submitted`,body(c,`${c.name}'s interview has closed. Reason: ${reason}.`));rc();
+}
+function resetDemo(){clearTick();clearInterval(R.liveTimer);Object.assign(R,{phase:'invite',qi:0,attempt:1,url:null,liveQ:0});Object.assign(me(),{stage:'Invited',answers:[],note:'Invite sent',last:now(),rating:0,notes:''});rc();refresh()}
+
+function rc(){
+  const el=$('#cand'),c=me(),p=R.phase,n=nq();
+  const live=c.mode==='Live';
+  if(p==='invite'){
+    el.innerHTML=`<div class="invite"><div>
+      <p class="muted small">Invitation for ${esc(c.name)} · sample candidate and company</p>
+      <h1>${esc(S.job.client)} invites you to a ${live?'live video interview':'video interview'} for ${esc(S.job.title)}</h1>
+      <p>${live?`You'll meet ${esc(S.job.recruiter)} on a video call on <b>${esc(c.live||'Wed 2 Dec, 10:00')}</b> (Bogotá time). Join from this page a few minutes early.`:`Answer ${n} questions on camera, in your own time, before <b>Fri 4 Dec</b>. Each question appears on screen, you get a short time to prepare, and then you record your answer.`}</p>
+      ${live?'':`<div class="facts"><div><b>${n}</b>questions</div><div><b>${[...new Set(S.questions.map(x=>x.limit/60))].join('–')} min</b>per answer</div><div><b>${S.questions[0].prep}s</b>to prepare</div><div><b>2</b>attempts each</div></div>`}
+      <p class="small muted">Invitation type for this demo</p>
+      <div class="mode"><button class="btn sm ${live?'':'pri'}" data-a="mode" data-v="One-way">One-way recorded</button><button class="btn sm ${live?'pri':''}" data-a="mode" data-v="Live">Live with interviewer</button></div>
+    </div>
+    <div class="card rules"><h3>${live?'Before your call':'How the rules work'}</h3>
+      ${live?`<ol><li>Check your camera and microphone on the next screen.</li><li>The interviewer will ask the questions and may follow up.</li><li>The call is not recorded for later review in this demo.</li></ol>`:
+      `<ol><li>Each answer has a time limit. Recording stops by itself when time runs out.</li><li>After recording you can watch it back and <b>submit</b>, or <b>re-record once</b>.</li><li>You get <b>2 attempts</b> per answer. Re-recording uses your second attempt.</li><li>You have 60 seconds to submit each recording.</li><li><b>If your second attempt is not submitted, the interview closes</b> and you lose this opportunity.</li></ol>`}
+      <label class="agree"><input type="checkbox" id="agree"><span>I understand${live?'':' the 2-attempt rule'} and I'm ready to check my camera.</span></label>
+      <button class="btn pri" id="go" data-a="check" disabled>Check camera and microphone</button></div></div>`;
+    return;
+  }
+  if(p==='check'){
+    el.innerHTML=`<div class="iv"><div><div class="stage"><div id="camslot"></div></div></div>
+    <aside class="card side"><h2 style="font-size:26px;margin-bottom:12px">Camera and microphone check</h2>
+     <ul class="checks"><li>Camera <span class="ok">${R.real?'Working':R.sim?'Simulated':'Connecting…'}</span></li><li>Microphone <span class="ok">${R.real?'Working':R.sim?'Simulated':'Connecting…'}</span></li><li>Connection <span class="ok">Good</span></li></ul>
+     <p class="small muted">Speak to test your microphone level</p><div class="meter"><i id="lvl"></i></div>
+     ${R.sim?'<p class="small muted">This preview can\'t open your webcam, so a simulated camera is shown. Open the HTML file directly in Chrome or Edge to record with your real camera.</p>':''}
+     <button class="btn pri" data-a="${live?'joinlive':'begin'}" ${R.stream||R.sim?'':'disabled'}>${live?'Join the call':'Start interview'}</button></aside></div>`;
+    mount();return;
+  }
+  if(p==='prep'||p==='rec'||p==='review'){
+    const rv=p==='review',last=R.attempt===2;
+    const media=rv?(R.rec?`<video id="pv" controls playsinline ${R.url?`src="${R.url}"`:''}></video>`:`<div class="ph"><div><b>Recording saved (${fmtT(R.dur)})</b><br><span class="small">Simulated: playback appears here when a real camera is used.</span></div></div>`):'<div id="camslot"></div>';
+    const lbl={prep:'Preparation time',rec:'Time left to answer',review:'Time left to submit'}[p];
+    const hint={prep:`Recording starts by itself when this ends. Answer limit: ${fmtT(q().limit)}.`,rec:'Speak clearly and look at the camera. Stop when you are done.',review:last?'This is your final attempt. Submit before the timer ends, or the interview closes.':'Happy with it? Submit it. Or re-record once; that uses your final attempt.'}[p];
+    el.innerHTML=`<div class="iv"><div>
+      ${last?`<div class="warn r">Final attempt for question ${R.qi+1}. If this one isn't submitted, you lose this opportunity.</div>`:''}
+      <div class="stage">${media}<div class="ov">${p==='rec'?'<span class="chip rec">Recording</span>':`<span class="chip">${p==='prep'?'Get ready':'Review'}</span>`}<span class="chip ${last?'last':''}">Attempt ${R.attempt} of 2</span></div></div>
+      <div class="ctl">${p==='prep'?'<button class="btn pri" data-a="recnow">Start recording now</button>':p==='rec'?'<button class="btn pri" data-a="stop">Stop and review</button>':`<button class="btn pri" data-a="submit">Submit answer</button>${last?'<button class="btn dng" data-a="discard">Discard</button>':'<button class="btn" data-a="rerec">Re-record (uses final attempt)</button>'}`}</div>
+    </div>
+    <aside class="card side">
+      <div class="prog">Question ${R.qi+1} of ${n}<span class="dots">${S.questions.map((_,i)=>`<i class="${i<R.qi?'d':i===R.qi?'c':''}"></i>`).join('')}</span></div>
+      <h2 class="qtext">${esc(q().text)}</h2>
+      <div class="timer"><div class="ringw"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="var(--rule)"/><circle id="ring" cx="60" cy="60" r="52" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div id="tnum">${fmtT(R.t)}</div></div><div><b>${lbl}</b><p class="small muted" style="margin:4px 0 0">${hint}</p></div></div>
+      <button class="btn dng sm" data-a="leave">Leave interview</button>
+    </aside></div>`;
+    mount();updTimer();return;
+  }
+  if(p==='done'){
+    el.innerHTML=`<div class="end"><div class="seal"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1>Your interview is submitted</h1><p>Thank you, ${esc(c.name.split(' ')[0])}. ${esc(S.job.client)} has been notified and will be in touch. Reference <b>${R.ref}</b>.</p>
+      <table class="card" style="margin:22px 0;text-align:left"><thead><tr><th>Question</th><th>Attempt used</th><th class="num">Length</th></tr></thead><tbody>${c.answers.map(a=>`<tr><td>${a.q+1}. ${esc(S.questions[a.q]?.text||'')}</td><td>${a.attempt} of 2</td><td class="num">${fmtT(a.dur)}</td></tr>`).join('')}</tbody></table>
+      <button class="btn" data-a="reset">Reset demo</button> <button class="btn pri" data-a="view" data-v="rec">See it as the recruiter</button></div>`;return;
+  }
+  if(p==='forfeit'){
+    el.innerHTML=`<div class="end"><div class="seal r"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+      <h1>This interview has closed</h1><p>${esc(R.reason)}. Each answer allows 2 attempts, and the second one wasn't submitted, so this opportunity has ended. The recruiter has been informed.</p>
+      <button class="btn" data-a="reset">Reset demo</button> <button class="btn pri" data-a="view" data-v="rec">See it as the recruiter</button></div>`;return;
+  }
+  if(p==='live'){
+    el.innerHTML=`<div class="iv"><div><div class="tiles">
+      <div class="tile"><div class="av"><span>LP</span></div><span class="chip tname">${esc(S.job.recruiter)} · Interviewer</span><div class="spk"><i></i><i></i><i></i></div></div>
+      <div class="tile ${R.cam?'':'off'}"><div id="camslot"></div><span class="chip tname">You${R.mic?'':' · muted'}</span></div></div>
+      <div class="ctl"><button class="btn" data-a="mic">${R.mic?'Mute':'Unmute'}</button><button class="btn" data-a="camt">${R.cam?'Turn camera off':'Turn camera on'}</button><button class="btn dng solid" data-a="endlive">End call</button></div></div>
+      <aside class="card side"><div class="prog">Live call · <span id="lclock">0:00</span></div>
+      <p class="small muted" style="margin:14px 0 0">The interviewer is asking question ${R.liveQ+1} of ${n}</p>
+      <h2 class="qtext">${esc(S.questions[R.liveQ].text)}</h2>
+      <button class="btn sm" data-a="nextq" ${R.liveQ>=n-1?'disabled':''}>Demo: interviewer moves to next question</button></aside></div>`;
+    mount();return;
+  }
+  if(p==='livedone'){
+    el.innerHTML=`<div class="end"><div class="seal"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Thanks for joining the call</h1><p>${esc(S.job.recruiter)} will share next steps by email.</p><button class="btn" data-a="reset">Reset demo</button> <button class="btn pri" data-a="view" data-v="rec">See it as the recruiter</button></div>`;
+  }
+}
+function mount(){const s=$('#camslot');if(s){s.replaceWith(camBox);const v=camBox.querySelector('video');if(v)v.play().catch(()=>{})}}
+
+/* ---------- recruiter ---------- */
+function followups(){
+  return S.cands.flatMap(c=>{
+    if(c.reminded&&now()-c.reminded<D&&(c.stage==='Invited'||c.stage==='In progress'))return[];
+    if(c.stage==='Invited'&&now()-c.last>D)return[{c,why:`Invite not opened · sent ${ago(c.last)}`,a:'remind',l:'Send reminder'}];
+    if(c.stage==='In progress'&&now()-c.last>15*M)return[{c,why:`Stopped after ${c.answers.length} of ${nq()} answers · ${ago(c.last)}`,a:'remind',l:'Send reminder'}];
+    if((c.stage==='Completed'||c.stage==='Live done')&&!c.rating)return[{c,why:'All answers in, not reviewed yet',a:'review',l:'Review now'}];
+    if(c.stage==='Live scheduled')return[{c,why:`Live call ${c.live}`,a:'review',l:'Open'}];
+    return[];
+  });
+}
+function dots(c){
+  return `<span class="sd" aria-label="${c.answers.length} of ${nq()} submitted">${S.questions.map((_,i)=>{const a=c.answers.find(x=>x.q===i);if(a)return`<i class="y" title="Q${i+1} submitted, attempt ${a.attempt}">${a.attempt}</i>`;if(c.stage==='Forfeited'&&i===c.answers.length)return'<i class="x" title="Not submitted, interview closed">✕</i>';return`<i title="Q${i+1} not submitted"></i>`}).join('')}</span>`;
+}
+function rowsHtml(){
+  const f=S.cands.filter(c=>(S.filter==='All'||c.stage===S.filter)&&(c.name+' '+c.email).toLowerCase().includes(S.search.toLowerCase()));
+  if(!f.length)return'<tr><td colspan="6" class="muted">No candidates match.</td></tr>';
+  return f.map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="small muted">${esc(c.email)}</span></td><td>${esc(c.mode)}${c.live&&c.stage==='Live scheduled'?`<br><span class="small muted">${esc(c.live)}</span>`:''}</td><td><span class="pill ${cls(c.stage)}">${esc(c.stage)}</span></td>
+    <td>${c.mode==='Live'&&!c.answers.length?'<span class="small muted">Live call</span>':`${dots(c)}<span class="small muted">${c.answers.length} of ${nq()} submitted</span>`}</td>
+    <td><span class="small">${esc(c.note)}${c.reminded?` · reminder sent ${ago(c.reminded)}`:''}</span><br><span class="small muted">${ago(c.last)}</span></td>
+    <td><div class="acts">${c.stage==='Invited'||c.stage==='In progress'?`<button class="btn sm" data-a="remind" data-id="${c.id}">Remind</button>`:''}<button class="btn sm" data-a="review" data-id="${c.id}">${c.answers.length?'Review':'Open'}</button></div></td></tr>`).join('');
+}
+function rr(){
+  const el=$('#rec'),fu=followups();
+  const tabs=[['pipeline','Pipeline and follow-up'],['review','Review answers'],['setup','Interview setup'],['email','Email alerts']];
+  let h=`<div class="rhead"><div><p class="muted small" style="margin:0 0 6px">${esc(S.job.client)} · recruiter ${esc(S.job.recruiter)}</p><h1>${esc(S.job.title)}</h1></div>
+   <p class="small muted" style="margin:0">${S.cands.length} candidates · ${S.cands.filter(c=>c.answers.length===nq()).length} fully submitted · ${fu.length} need follow-up</p></div>
+   <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" aria-selected="${S.tab===k}" data-a="tab" data-v="${k}">${l}${k==='email'&&S.unread?` <span class="badge">${S.unread}</span>`:''}</button>`).join('')}</div>`;
+  if(S.tab==='pipeline'){
+    h+=`<h2 class="sec">Follow up today</h2><div class="fu">${fu.length?fu.map(x=>`<div><b>${esc(x.c.name)}</b><span class="small">${esc(x.why)}</span><span class="pill ${cls(x.c.stage)}">${esc(x.c.stage)}</span><button class="btn sm ${x.a==='review'?'pri':''}" data-a="${x.a}" data-id="${x.c.id}">${x.l}</button></div>`).join(''):'<div><span class="muted">Nothing to chase right now.</span></div>'}</div>
+    <h2 class="sec">All candidates by stage</h2>
+    <div class="strip">${['All',...STAGES].map(s=>`<button aria-pressed="${S.filter===s}" data-a="filter" data-v="${s}"><b>${s==='All'?S.cands.length:S.cands.filter(c=>c.stage===s).length}</b>${s}</button>`).join('')}</div>
+    <input type="text" id="search" placeholder="Search candidates" aria-label="Search candidates" value="${esc(S.search)}" style="width:min(100%,340px);margin-bottom:10px">
+    <table class="stack"><thead><tr><th>Candidate</th><th>Type</th><th>Stage</th><th>Answers submitted</th><th>Latest</th><th>Actions</th></tr></thead><tbody id="rows">${rowsHtml()}</tbody></table>
+    <p class="note">Dots show each question: filled = submitted (number = attempt used), empty = not yet, red = interview closed. Sample candidates are fictional.</p>`;
+  }
+  if(S.tab==='review'){
+    const c=cand(S.sel)||S.cands[0];
+    h+=`<div class="rv"><div class="clist">${S.cands.map(x=>`<button aria-current="${x.id===c.id}" data-a="sel" data-id="${x.id}"><b>${esc(x.name)}</b><br><span class="pill ${cls(x.stage)}">${esc(x.stage)}</span> <span class="small muted">${x.answers.length}/${nq()}</span></button>`).join('')}</div>
+    <div><div class="rhead" style="margin-bottom:12px"><div><h2 style="font-size:28px">${esc(c.name)}</h2><p class="small muted" style="margin:4px 0 0">${esc(c.email)} · ${esc(c.mode)}${c.live?' · '+esc(c.live):''} · ${esc(c.note)}</p></div><span class="pill ${cls(c.stage)}">${esc(c.stage)}</span></div>
+    <div class="ans">${S.questions.map((qq,i)=>{const a=c.answers.find(x=>x.q===i);const closed=c.stage==='Forfeited'&&i>=c.answers.length;
+      return`<div class="card"><div class="stage">${a&&a.url?`<video controls playsinline src="${a.url}"></video>`:`<div class="ph"><div>${a?'<b>▶ Answer video</b><br><span class="small">Sample record, no video in this mockup</span>':closed?'<b>Not submitted</b><br><span class="small">Interview closed</span>':'<b>Waiting for answer</b>'}</div></div>`}</div>
+      <div class="body"><b>Q${i+1}.</b> ${esc(qq.text)}<p class="small muted" style="margin:6px 0 0">${a?`Submitted on attempt ${a.attempt} of 2 · ${fmtT(a.dur)} · ${ago(a.at)}`:closed?'Final attempt not submitted':'Not submitted yet'}</p></div></div>`}).join('')}</div>
+    <div class="panel decide"><div><b>Your assessment</b><div class="stars" role="group" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button class="${n<=c.rating?'on':''}" data-a="star" data-v="${n}" aria-label="${n} star">★</button>`).join('')}</div>
+      <textarea id="notes" placeholder="Notes for the hiring team" aria-label="Notes">${esc(c.notes)}</textarea></div>
+      <div class="acts" style="flex-direction:column"><button class="btn pri" data-a="setstage" data-v="Shortlisted">Shortlist</button><button class="btn" data-a="sched">Schedule live interview</button><button class="btn dng" data-a="setstage" data-v="Rejected">Reject</button>${c.stage==='Invited'||c.stage==='In progress'?'<button class="btn" data-a="remind" data-id="'+c.id+'">Send reminder</button>':''}</div></div></div></div>`;
+  }
+  if(S.tab==='setup'){
+    h+=`<div class="set"><div class="card rules"><h3>Interview rules</h3>
+      <div class="tog"><b>2</b><span>attempts to submit each answer (fixed)</span></div>
+      <div class="tog"><b>60s</b><span>to submit a recording after it ends</span></div>
+      <div class="tog"><b>Close</b><span>If the second attempt isn't submitted, the interview closes and the candidate is marked <span class="pill p-Forfeited">Forfeited</span></span></div>
+      <div class="tog"><b>Live</b><span>Any candidate can be moved to a live call from Review answers.</span></div></div>
+    <div><h2 class="sec">Questions</h2>${S.questions.map((x,i)=>`<div class="qrow"><b>${i+1}</b><textarea data-q="${i}" data-f="text" aria-label="Question ${i+1}">${esc(x.text)}</textarea>
+      <select class="qs" data-q="${i}" data-f="limit" aria-label="Answer time">${[60,120,180].map(v=>`<option value="${v}" ${x.limit===v?'selected':''}>${v/60} min answer</option>`).join('')}</select>
+      <select class="qs" data-q="${i}" data-f="prep" aria-label="Prep time">${[15,30,60].map(v=>`<option value="${v}" ${x.prep===v?'selected':''}>${v}s prep</option>`).join('')}</select>
+      <button class="btn sm dng" data-a="delq" data-v="${i}" aria-label="Delete question ${i+1}" ${S.questions.length<2?'disabled':''}>✕</button></div>`).join('')}
+      <button class="btn" data-a="addq" style="margin-top:14px">Add question</button><p class="note">Changes apply to the next candidate who starts.</p></div></div>`;
+  }
+  if(S.tab==='email'){
+    const st=S.settings;
+    h+=`<div class="warn">Mockup: emails are queued in this outbox, not actually sent. In production they would go out through Microsoft 365, Gmail or SendGrid.</div>
+    <div class="set"><div class="card rules"><h3>Send alerts to</h3>
+      <input type="email" id="to" value="${esc(st.to)}" aria-label="Recruiter email" style="width:100%;margin-bottom:10px">
+      ${[['answer','Each answer submitted','Know the moment a candidate submits, and on which attempt.'],['complete','Interview completed','All answers in, ready to review.'],['forfeit','Interview closed','Second attempt not submitted, or the candidate left.'],['stage','Stage changes','Started, missed an attempt, shortlisted, rejected, live call booked.'],['digest','Daily pipeline digest','Every morning at 8:00: where each candidate stands.']].map(([k,l,d])=>`<label class="tog"><input type="checkbox" data-set="${k}" ${st[k]?'checked':''}><span><b>${l}</b><br><span class="small muted">${d}</span></span></label>`).join('')}
+      <button class="btn pri" data-a="digest" style="margin-top:14px">Send digest now</button></div>
+    <div><h2 class="sec">Outbox (${S.emails.length})</h2>${S.emails.length?S.emails.map(m=>`<div class="mail"><button data-a="openmail" data-v="${m.id}" aria-expanded="${S.open===m.id}"><b>${esc(m.subject)}</b><span class="small muted num">${ago(m.at)}</span><span class="small muted">To ${esc(m.to)}${m.toRec?'':' (candidate)'}</span></button>${S.open===m.id?`<pre>${esc(m.body)}</pre>`:''}</div>`).join(''):'<p class="muted">No emails yet.</p>'}</div></div>`;
+  }
+  el.innerHTML=h;
+}
+function refresh(){const u=$('#unread');u.hidden=!S.unread;u.textContent=S.unread;if(S.view==='rec'&&!document.activeElement?.matches('textarea,input[type=text],input[type=email]'))rr()}
+function setView(v){S.view=v;$('#cand').hidden=v!=='candidate';$('#rec').hidden=v!=='rec';$('#vC').setAttribute('aria-pressed',v==='candidate');$('#vR').setAttribute('aria-pressed',v==='rec');if(v==='rec'){if(S.tab==='email')S.unread=0;rr();refresh()}window.scrollTo(0,0)}
+function stageChange(c,s,line){c.stage=s;c.last=now();c.note=line;mail('stage',`${c.name} moved to ${s}`,body(c,line));rr()}
+
+/* ---------- events ---------- */
+const A={
+  view:v=>setView(v),
+  inbox:()=>{S.tab='email';S.unread=0;setView('rec')},
+  mode:v=>{const c=me();c.mode=v;c.live=v==='Live'?'Wed 2 Dec, 10:00':'';rc();refresh()},
+  check:()=>{R.phase='check';rc();startCam()},
+  begin:()=>{const c=me();c.stage='In progress';c.last=now();c.note='Started the interview';R.qi=0;R.attempt=1;mail('stage',`${c.name} started the video interview`,body(c,`${c.name} opened the invite, passed the camera check and started answering.`));startPrep()},
+  recnow:()=>startRec(),
+  stop:()=>{clearTick();stopRec()},
+  submit:()=>submit(),
+  rerec:()=>modal({title:'Use your final attempt?',html:'<p>Re-recording replaces this answer and uses your <b>second and last attempt</b>. If you don\'t submit the new recording, the interview closes.</p>',ok:'Re-record',onOk:()=>{R.attempt=2;startPrep()}}),
+  discard:()=>modal({title:'Discard your final attempt?',html:'<p>You have no attempts left for this question. Discarding closes your interview and you lose this opportunity.</p>',ok:'Discard and close',danger:true,onOk:()=>forfeit(`Final attempt on question ${R.qi+1} discarded`)}),
+  leave:()=>modal({title:'Leave the interview?',html:'<p>If you leave now, your interview closes and can\'t be restarted.</p>',ok:'Leave and close',danger:true,onOk:()=>forfeit(`Candidate left during question ${R.qi+1}`)}),
+  reset:()=>resetDemo(),
+  joinlive:()=>{const c=me();c.stage='In progress';c.note='Joined the live call';c.last=now();R.phase='live';R.liveQ=0;R.liveStart=now();mail('stage',`${c.name} joined the live interview`,body(c,`${c.name} joined the live video call.`));rc();clearInterval(R.liveTimer);R.liveTimer=setInterval(()=>{const l=$('#lclock');if(l)l.textContent=fmtT(Math.floor((now()-R.liveStart)/1000))},1000)},
+  nextq:()=>{R.liveQ=Math.min(nq()-1,R.liveQ+1);rc()},
+  mic:()=>{R.mic=!R.mic;if(R.real)R.stream.getAudioTracks().forEach(t=>t.enabled=R.mic);rc()},
+  camt:()=>{R.cam=!R.cam;if(R.real)R.stream.getVideoTracks().forEach(t=>t.enabled=R.cam);rc()},
+  endlive:()=>{clearInterval(R.liveTimer);const c=me();c.stage='Live done';c.note=`Live call finished (${fmtT(Math.floor((now()-R.liveStart)/1000))})`;c.last=now();R.phase='livedone';mail('stage',`${c.name} finished the live interview`,body(c,`The live call with ${c.name} has ended. Add your rating in HireFrame.`));rc()},
+  tab:v=>{S.tab=v;if(v==='email')S.unread=0;rr();refresh()},
+  filter:v=>{S.filter=v;rr()},
+  remind:(v,id)=>{const c=cand(id);c.reminded=now();mail('manual',`Reminder: your video interview for ${S.job.title}`,`Hi ${c.name.split(' ')[0]},\n\nThis is a friendly reminder to complete your HireFrame video interview for ${S.job.title} at ${S.job.client}. ${c.answers.length?`You have submitted ${c.answers.length} of ${nq()} answers so far.`:'You can start any time before Fri 4 Dec.'}\n\nRemember: each answer allows 2 attempts.\n\n${S.job.recruiter}`,c.email);toast('Reminder queued to '+c.name);rr()},
+  review:(v,id)=>{S.sel=id;S.tab='review';rr();window.scrollTo(0,0)},
+  sel:(v,id)=>{S.sel=id;rr()},
+  star:v=>{const c=cand(S.sel);c.rating=+v;c.note=`Rated ${v} of 5`;rr()},
+  setstage:v=>{const c=cand(S.sel);stageChange(c,v,v==='Shortlisted'?`${c.name} was shortlisted by ${S.job.recruiter}.`:`${c.name} was not taken forward.`)},
+  sched:()=>{const c=cand(S.sel);modal({title:'Schedule a live interview with '+c.name,html:'<label class="field"><span>Date</span><input type="date" id="ld" value="2026-12-02"></label><label class="field"><span>Time (Bogotá)</span><input type="time" id="lt" value="10:00"></label>',ok:'Schedule and invite',onOk:m=>{const d=m.querySelector('#ld').value,t=m.querySelector('#lt').value;if(!d||!t)return false;const dt=new Date(d+'T'+t);c.mode='Live';c.live=dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+t;mail('manual',`Invitation: live interview for ${S.job.title}`,`Hi ${c.name.split(' ')[0]},\n\nYou're invited to a live video interview with ${S.job.recruiter} on ${c.live} (Bogotá time). Join from your HireFrame link.\n\n${S.job.client}`,c.email);stageChange(c,'Live scheduled',`Live interview booked for ${c.live}.`);toast('Live interview scheduled and invite queued')}})},
+  addq:()=>{S.questions.push({text:'New question',limit:120,prep:30});rr()},
+  delq:v=>{S.questions.splice(+v,1);rr()},
+  openmail:v=>{S.open=S.open===v?null:v;rr()},
+  digest:()=>{const lines=STAGES.map(s=>`  ${s}: ${S.cands.filter(c=>c.stage===s).length}`).join('\n');const fu=followups().map(x=>`  • ${x.c.name}: ${x.why}`).join('\n')||'  Nothing to chase.';mail('digest',`Daily pipeline digest: ${S.job.title}`,`Good morning ${S.job.recruiter.split(' ')[0]},\n\nWhere your ${S.cands.length} candidates stand:\n${lines}\n\nFollow up today:\n${fu}\n\nHireFrame notifications`)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b.dataset.id)});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='agree'){const g=$('#go');if(g)g.disabled=!t.checked}
+  if(t.id==='speed')S.speed=+t.value;
+  if(t.dataset.set){S.settings[t.dataset.set]=t.checked}
+  if(t.dataset.q&&t.tagName==='SELECT'){S.questions[+t.dataset.q][t.dataset.f]=+t.value}
+  if(t.id==='to'){S.settings.to=t.value.trim()||S.settings.to}
+});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='search'){S.search=t.value;$('#rows').innerHTML=rowsHtml()}
+  if(t.id==='notes'){cand(S.sel).notes=t.value}
+  if(t.dataset.q&&t.tagName==='TEXTAREA'){S.questions[+t.dataset.q].text=t.value}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
+rc();refresh();
+}
+</script>
+</body>
+</html>
