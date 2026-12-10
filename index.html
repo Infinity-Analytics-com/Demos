@@ -31,8 +31,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.sm{min-height:38px;padding:0 12px;font-size:14px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:8px max(4vw,24px);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:20}
-.logo{display:flex;align-items:center;margin-right:auto}
+.logo{display:flex;align-items:center;gap:14px;margin-right:auto;color:var(--ink)}
 .logo img{display:block;width:auto;height:60px;object-fit:contain}
+.logo-name{font:800 18px/1.1 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.035em;white-space:nowrap}
 .seg{display:flex;border:1px solid var(--rule);border-radius:13px;padding:4px;gap:3px;background:var(--panel)}
 .seg button{min-height:40px;border:0;background:none;border-radius:9px;padding:0 16px;font-weight:700;font-size:13px;cursor:pointer;color:var(--mute);transition:background-color .18s ease,color .18s ease}
 .seg button[aria-pressed=true]{background:var(--teal);color:var(--on)}
@@ -177,7 +178,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:980px){.invite{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:30px}.facts div{padding:14px 10px}}
 @media(max-width:860px){.invite,.iv,.rv,.set,.decide{grid-template-columns:minmax(0,1fr)}.invite{max-width:680px;gap:24px}.invite h1{max-width:22ch}.facts{grid-template-columns:repeat(4,minmax(0,1fr))}.ans{grid-template-columns:minmax(0,1fr)}.clist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
-@media(max-width:720px){.top{gap:10px;padding-inline:16px}.logo{margin-right:auto}.logo img{height:48px}.tools{width:100%;justify-content:flex-start}.wrap{padding:30px 20px}.rhead{padding:20px}.tabs{margin-bottom:20px}}
+@media(max-width:720px){.top{gap:10px;padding-inline:16px}.logo{margin-right:auto;gap:10px}.logo img{height:48px}.logo-name{font-size:16px}.tools{width:100%;justify-content:flex-start}.wrap{padding:30px 20px}.rhead{padding:20px}.tabs{margin-bottom:20px}}
 @media(max-width:600px){.invite h1{font-size:36px}.invite>div:first-child>p:not(.muted){font-size:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.tiles{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:28px minmax(0,1fr) 44px}.qrow .qs{grid-column:2/3}.tools label{flex:1}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.fu div{align-items:flex-start}.fu div span{flex-basis:100%}.strip{gap:6px}.strip button{padding-inline:10px}.tabs button{padding-inline:12px;font-size:13px}}
 </style>
@@ -185,7 +186,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10
 </head>
 <body>
 <header class="top">
-  <div class="logo"><img src="logo.png" alt="Global Talent Scouts"></div>
+  <div class="logo"><img src="logo.png" alt="Global Talent Scouts"><span class="logo-name">GTS Interview</span></div>
   <div class="seg" role="group" aria-label="View">
     <button id="vC" aria-pressed="true" data-a="view" data-v="candidate">Candidate view</button>
     <button id="vR" aria-pressed="false" data-a="view" data-v="rec">Recruiter view</button>
