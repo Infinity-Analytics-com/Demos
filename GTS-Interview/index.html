@@ -115,6 +115,66 @@ th{font-size:13px;color:var(--mute);font-weight:600}
 .spk i:nth-child(2){animation-delay:.2s}.spk i:nth-child(3){animation-delay:.4s}
 @keyframes sp{0%,100%{height:5px}50%{height:20px}}
 .tile.off .cam{visibility:hidden}
+/* client package */
+#client.wrap{max-width:1280px}
+.client-package{max-width:1160px;margin:0 auto}
+.client-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--rule)}
+.client-head h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.035em}
+.client-role{font-size:18px;font-weight:700;margin:8px 0 2px}
+.client-byline{margin:0;color:var(--mute);font-size:14px}
+.client-head-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.client-head-actions select{min-width:190px}
+.client-sample{font-size:12px;font-weight:700;color:var(--amb);background:var(--abg);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.client-intro{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:clamp(22px,4vw,48px);align-items:stretch;margin:28px 0}
+.client-video{overflow:hidden}
+.client-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#13251b;display:grid;place-items:center;color:#f5f8f5}
+.client-frame::before,.client-frame::after{content:"";position:absolute;border:1px solid rgba(236,245,237,.18);border-radius:50%;width:52%;aspect-ratio:1}
+.client-frame::after{width:72%;border-color:rgba(236,245,237,.09)}
+.client-monogram{position:relative;z-index:1;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:#295641;color:#fff;font:700 34px "Libre Caslon Text",Georgia,serif;border:1px solid rgba(255,255,255,.24)}
+.client-play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--amb);color:#17241b;border:3px solid rgba(255,255,255,.9)}
+.client-play svg{width:18px;height:18px;margin-left:3px}
+.client-video-label{position:absolute;inset:auto 0 0;padding:18px 18px 14px;background:linear-gradient(transparent,rgba(8,17,12,.8));display:flex;justify-content:space-between;align-items:end;gap:12px;color:#fff}
+.client-video-label b{font-size:15px}.client-video-label span{font-size:12px;color:#e0e8e2}
+.client-video-note{padding:12px 16px;font-size:13px;color:var(--mute)}
+.client-summary{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;justify-content:center}
+.client-summary h2,.client-section h2{font:700 22px/1.2 "Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin-bottom:12px}
+.client-summary p{max-width:66ch;color:var(--mute);margin:0;line-height:1.75}
+.client-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:17px 0;border-block:1px solid var(--rule);margin:8px 0 34px}
+.client-facts div{padding:4px 14px;border-right:1px solid var(--rule)}
+.client-facts div:first-child{padding-left:0}.client-facts div:last-child{border:0}
+.client-facts span{display:block;font-size:12px;font-weight:700;color:var(--mute);margin-bottom:4px}
+.client-facts b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.client-section{padding:24px 0 30px;border-bottom:1px solid var(--rule)}
+.client-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.client-section-head p{margin:0;color:var(--mute);font-size:13px}
+.client-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
+.client-highlights li{padding-top:13px;border-top:2px solid var(--teal)}
+.client-highlights b{display:block;margin-bottom:5px;font-size:15px}
+.client-highlights span{display:block;color:var(--mute);font-size:14px;line-height:1.55}
+.client-qna{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.client-qna details{border:1px solid var(--rule);border-radius:14px;background:light-dark(#fff,#142219);padding:0 16px}
+.client-qna summary{cursor:pointer;list-style:none;padding:15px 26px 15px 0;font-weight:700;position:relative}
+.client-qna summary::-webkit-details-marker{display:none}
+.client-qna summary::after{content:"+";position:absolute;right:0;top:12px;color:var(--teal);font-size:22px;font-weight:500}
+.client-qna details[open] summary::after{content:"−"}
+.client-qna details p{margin:0 0 16px;color:var(--mute);font-size:14px;line-height:1.7}
+.client-qna .q-label{display:block;color:var(--teal);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 6px}
+.client-alignment{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:clamp(24px,5vw,64px)}
+.client-evidence{display:grid;gap:0}
+.client-evidence div{display:grid;grid-template-columns:minmax(130px,.42fr) minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.client-evidence b{font-size:14px}.client-evidence span{font-size:14px;color:var(--mute)}
+.client-prompts{margin:0;padding-left:19px;color:var(--mute)}
+.client-prompts li{margin:0 0 12px;padding-left:3px;line-height:1.6}
+.client-prompts li::marker{color:var(--teal)}
+.client-resume{margin:0;padding:18px 20px;background:var(--panel);border:1px solid var(--rule);border-radius:16px}
+.client-resume summary{cursor:pointer;font-weight:800;min-height:28px}
+.client-resume p{margin:8px 0;color:var(--mute)}
+.client-resume ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.client-next{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 0 8px}
+.client-next p{margin:0;color:var(--mute)}
+@media(max-width:860px){.client-intro,.client-alignment{grid-template-columns:minmax(0,1fr)}.client-intro{max-width:760px;margin-inline:auto}.client-highlights{grid-template-columns:1fr;gap:12px}.client-highlights li{padding-top:8px}.client-evidence div{grid-template-columns:minmax(120px,.5fr) minmax(0,1fr)}}
+@media(max-width:600px){.client-head{align-items:flex-start}.client-head h1{font-size:40px}.client-head-actions{width:100%}.client-head-actions select{flex:1;min-width:0}.client-head-actions .btn{flex:1}.client-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.client-facts div:nth-child(2){border:0}.client-facts div:nth-child(3){padding-left:0}.client-qna{grid-template-columns:1fr}.client-evidence div{grid-template-columns:1fr;gap:3px}.client-video-label{padding:24px 12px 10px}.client-video-label span{font-size:11px}}
+@media print{.top,.client-head-actions,.client-sample{display:none!important}body{background:#fff;color:#17241b;color-scheme:light}.client-package{max-width:none}.client-section,.client-facts,.client-intro,.client-qna details,.client-resume{break-inside:avoid}.client-qna details{display:block}.client-qna details:not([open])>p{display:block}}
 /* recruiter */
 .rhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px;padding:24px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:18px}
 .rhead h1{font-size:clamp(28px,3.4vw,42px);letter-spacing:-.03em}
@@ -184,7 +244,7 @@ textarea{width:100%;min-height:90px;resize:vertical}
 @media(max-width:980px){.invite{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:30px}.facts div{padding:14px 10px}}
 @media(max-width:860px){.invite,.iv,.rv,.set,.decide{grid-template-columns:minmax(0,1fr)}.invite{max-width:680px;gap:24px}.invite h1{max-width:22ch}.facts{grid-template-columns:repeat(4,minmax(0,1fr))}.ans{grid-template-columns:minmax(0,1fr)}.clist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 @media(max-width:720px){.top{gap:10px;padding-inline:16px}.logo{margin-right:auto;gap:10px}.logo img{height:48px}.logo-name{font-size:16px}.tools{width:100%;justify-content:flex-start}.wrap{padding:30px 20px}.rhead{padding:20px}.tabs{margin-bottom:20px}}
-@media(max-width:600px){.invite h1{font-size:36px}.invite>div:first-child>p:not(.muted):not(.invite-meta){font-size:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.tiles{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:28px minmax(0,1fr) 44px}.qrow .qs{grid-column:2/3}.tools label{flex:1}
+@media(max-width:600px){.invite h1{font-size:36px}.invite>div:first-child>p:not(.muted):not(.invite-meta){font-size:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.tiles{grid-template-columns:minmax(0,1fr)}.qrow{grid-template-columns:28px minmax(0,1fr) 44px}.qrow .qs{grid-column:2/3}.tools label{flex:1}.seg button{padding-inline:5px;font-size:11px}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.fu div{align-items:flex-start}.fu div span{flex-basis:100%}.strip{gap:6px}.strip button{padding-inline:10px}.tabs button{padding-inline:12px;font-size:13px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -195,8 +255,9 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10
   <div class="seg" role="group" aria-label="View">
     <button id="vC" aria-pressed="true" data-a="view" data-v="candidate">Candidate view</button>
     <button id="vR" aria-pressed="false" data-a="view" data-v="rec">Recruiter view</button>
+    <button id="vL" aria-pressed="false" data-a="view" data-v="client">Client view</button>
   </div>
-  <div class="tools">
+  <div class="tools" id="tools">
     <label class="small muted">Demo timers <select id="speed" aria-label="Demo timer speed"><option value="1">Real time</option><option value="10">10× faster</option></select></label>
     <button class="btn sm" data-a="inbox" id="inboxBtn">Email alerts <span class="badge" id="unread" hidden>0</span></button>
   </div>
@@ -204,6 +265,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10
 <main>
   <section id="cand" class="wrap"></section>
   <section id="rec" class="wrap" hidden></section>
+  <section id="client" class="wrap" hidden></section>
 </main>
 <div id="toasts" aria-live="polite"></div>
 <div id="modal" hidden></div>
@@ -212,12 +274,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding:10
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>Date.now(),M=60000,H=60*M,D=24*H;
+const initialParams=new URLSearchParams(location.search);
 const fmtT=s=>Math.floor(s/60)+':'+String(Math.max(0,s)%60).padStart(2,'0');
 const ago=t=>{const d=now()-t;return d<M?'just now':d<H?Math.round(d/M)+' min ago':d<D?Math.round(d/H)+' h ago':Math.round(d/D)+' d ago'};
 const STAGES=['Invited','In progress','Completed','Forfeited','Live scheduled','Live done','Shortlisted','Rejected'];
 const cls=s=>'p-'+s.replace(/\W+/g,'-');
 const ans=(n,att=[])=>Array.from({length:n},(_,i)=>({q:i,attempt:att[i]||1,dur:[96,152,88,141][i],at:now()-(n-i)*9*M-H,url:null}));
-const S={view:'candidate',tab:'pipeline',speed:1,filter:'All',search:'',sel:'c2',unread:2,open:null,
+const S={view:initialParams.get('view')==='client'?'client':'candidate',clientSel:initialParams.get('candidate')||'c2',tab:'pipeline',speed:1,filter:'All',search:'',sel:'c2',unread:2,open:null,
  job:{title:'Logistics Data Analyst',client:'Andes Freight Co.',recruiter:'Laura Pineda'},
  questions:[
   {text:'Tell us about yourself and why this role interests you.',limit:120,prep:30},
@@ -413,6 +476,59 @@ function rc(){
 }
 function mount(){const s=$('#camslot');if(s){s.replaceWith(camBox);const v=camBox.querySelector('video');if(v)v.play().catch(()=>{})}}
 
+/* ---------- client package ---------- */
+const CLIENT_PACKAGES={
+ c2:{location:'Charlotte, NC',experience:'6 years',availability:'2 weeks',compensation:'$78K–$86K · sample',
+ summary:'Andrés brings a practical, metric-led approach to logistics operations. His sample interview highlights delivery performance reporting, root-cause review, and clear handoffs between warehouse and carrier teams. He describes how he checks an issue against source events, aligns stakeholders on the next action, and keeps customers updated while the team works toward a resolution.',
+ highlights:[['Operations reporting','Builds a clear picture from route, carrier, and delivery data.'],['Data quality','Checks totals against source events and keeps exceptions visible.'],['Client communication','Shares concise updates with a clear owner and next checkpoint.']],
+ answers:[
+  ['Career story','I started by bringing daily dispatch and service reports into one view. That helped the team spot repeat delays and agree on the same priorities before each shift changed.'],
+  ['Using data','I compare on-time performance by carrier and lane, then check exceptions against the original scan events. If something does not reconcile, I keep it flagged until the source is confirmed.'],
+  ['Handling a disruption','First I confirm which shipments and customers are affected, tell the dispatch lead, and set a check-in time. Then I use live status to reset priorities and send the client a specific update.'],
+  ['Tools and accuracy','I use Excel and Power BI to monitor KPIs and exceptions. I validate totals against source data and document exclusions before sharing a report.']],
+ evidence:[['Reporting','Uses operational measures to find recurring delivery issues.'],['Accuracy','Explains a repeatable check back to the source data.'],['Coordination','Names an owner, a next step, and a client update point.'],['Problem solving','Reprioritizes work when a live shipment is at risk.']],
+ prompts:['Walk through one example where your analysis changed a delivery decision. What moved in the numbers?','Which source systems did you check, and how did you resolve a mismatch?','How would you prioritize a late shipment when several customers are affected?'],
+ resume:{title:'Logistics Data Analyst',summary:'Illustrative résumé preview · Charlotte, NC',items:['Operations reporting and delivery KPI review','Excel and Power BI dashboard maintenance','Carrier, warehouse, and customer handoffs']}
+ },
+ c5:{location:'Charlotte, NC',experience:'8 years',availability:'2 weeks',compensation:'$76K–$84K · sample',
+ summary:'Camila brings a customer-focused approach to service operations, with a clear emphasis on accurate reporting and dependable follow-through. This fictional profile shows how a recruiter summary can connect a candidate’s experience to the role and give the client a useful starting point for a deeper conversation.',
+ highlights:[['Service operations','Keeps customer needs visible alongside daily operating targets.'],['Reporting','Turns status updates into a concise view of open work.'],['Follow-through','Closes the loop with a named owner and next checkpoint.']],
+ answers:[
+  ['Career story','I enjoy the point where good information helps a team make a better decision. In a service role, I kept the daily status visible so handoffs did not depend on one person remembering every detail.'],
+  ['Using data','I review the measures people use every day, then compare a sample back to the source. When a number changes, I explain what changed so the team can trust the report.'],
+  ['Handling a disruption','I would first confirm the impact and protect the most urgent commitments. Then I would agree on owners, share one update with the affected customers, and check progress at the next checkpoint.'],
+  ['Tools and accuracy','I use spreadsheets and shared dashboards to keep service measures current. Before I send a summary, I check that the totals and definitions match the source.']],
+ evidence:[['Customer focus','Keeps service impact in view while setting priorities.'],['Reporting','Summarizes open work and status changes clearly.'],['Accuracy','Checks that metric definitions match the source.'],['Follow-through','Sets owners and checkpoints after a handoff.']],
+ prompts:['Tell us about a service issue you helped resolve. What did you own?','How do you make sure a shared report stays consistent across a team?','What would you communicate first when a client needs a status update?'],
+ resume:{title:'Service Operations Analyst',summary:'Illustrative résumé preview · Charlotte, NC',items:['Customer support and service operations','Weekly KPI reporting and dashboard updates','Cross-team handoffs and issue tracking']}
+ }
+};
+function cr(){
+ const el=$('#client'),available=S.cands.filter(c=>CLIENT_PACKAGES[c.id]);
+ if(!CLIENT_PACKAGES[S.clientSel])S.clientSel='c2';
+ const c=cand(S.clientSel)||available[0],p=CLIENT_PACKAGES[c.id];
+ if(!c||!p){el.innerHTML='<div class="end"><h1>No client package is ready</h1><p>Complete a sample interview to preview a client package.</p></div>';return}
+ const initials=c.name.split(/\\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+ el.innerHTML=`<div class="client-package">
+  <header class="client-head"><div><h1>${esc(c.name)}</h1><p class="client-role">${esc(S.job.title)} · ${esc(S.job.client)}</p><p class="client-byline">Prepared by Global Talent Scouts · ${esc(c.stage)}</p></div>
+   <div class="client-head-actions"><span class="client-sample">Illustrative demo profile</span><select id="clientCandidate" aria-label="Choose a sample candidate">${available.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.name)} · ${esc(x.stage)}</option>`).join('')}</select><button class="btn" data-a="clientcopy">Copy client link</button><button class="btn pri" data-a="clientprint">Print package</button></div>
+  </header>
+  <div class="client-intro">
+   <section class="card client-video" aria-label="Video introduction sample">
+    <div class="client-frame" role="img" aria-label="Illustrative video introduction placeholder"><div class="client-monogram">${esc(initials)}</div><span class="client-play" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 3.8c0-.7.8-1.1 1.4-.7l9 6.2a.9.9 0 0 1 0 1.4l-9 6.2c-.6.4-1.4 0-1.4-.7V3.8Z"/></svg></span><div class="client-video-label"><b>Video introduction</b><span>Sample preview · 0:48</span></div></div>
+    <div class="client-video-note">This demo shows where the candidate’s introduction video appears in a client package.</div>
+   </section>
+   <section class="card client-summary"><h2>Recruiter summary</h2><p>${esc(p.summary)}</p></section>
+  </div>
+  <div class="client-facts" aria-label="Candidate overview"><div><span>Experience</span><b>${esc(p.experience)}</b></div><div><span>Location</span><b>${esc(p.location)}</b></div><div><span>Availability</span><b>${esc(p.availability)}</b></div><div><span>Compensation target</span><b>${esc(p.compensation)}</b></div></div>
+  <section class="client-section"><div class="client-section-head"><h2>Role-relevant highlights</h2><p>Evidence to guide the client conversation</p></div><ul class="client-highlights">${p.highlights.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section>
+  <section class="client-section"><div class="client-section-head"><h2>Screening questions and responses</h2><p>Sample responses · ${p.answers.length} questions</p></div><div class="client-qna">${p.answers.map(([label,answer],i)=>`<details ${i===0?'open':''}><summary>${esc(S.questions[i]?.text||label)}</summary><span class="q-label">${esc(label)} · illustrative response</span><p>${esc(answer)}</p></details>`).join('')}</div></section>
+  <section class="client-section"><div class="client-section-head"><h2>Interview evidence</h2><p>Recruiter notes for the role requirements</p></div><div class="client-alignment"><div class="client-evidence">${p.evidence.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><div><h3 style="font:700 17px/1.3 Plus Jakarta Sans,Inter,sans-serif;margin:0 0 12px">Suggested client follow-up</h3><ul class="client-prompts">${p.prompts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></section>
+  <section class="client-section"><div class="client-section-head"><h2>Résumé</h2><p>Included with this sample package</p></div><details class="client-resume"><summary>View résumé preview</summary><p><b>${esc(c.name)}</b> · ${esc(p.resume.title)}</p><p>${esc(p.resume.summary)}</p><ul>${p.resume.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details></section>
+  <footer class="client-next"><p>Prepared for ${esc(S.job.client)} by Global Talent Scouts. Candidate details and responses are illustrative demo content.</p><span class="client-sample">Sample package · not a live candidate record</span></footer>
+ </div>`;
+}
+
 /* ---------- recruiter ---------- */
 function followups(){
   return S.cands.flatMap(c=>{
@@ -484,7 +600,8 @@ function rr(){
   el.innerHTML=h;
 }
 function refresh(){const u=$('#unread');u.hidden=!S.unread;u.textContent=S.unread;if(S.view==='rec'&&!document.activeElement?.matches('textarea,input[type=text],input[type=email]'))rr()}
-function setView(v){S.view=v;$('#cand').hidden=v!=='candidate';$('#rec').hidden=v!=='rec';$('#vC').setAttribute('aria-pressed',v==='candidate');$('#vR').setAttribute('aria-pressed',v==='rec');if(v==='rec'){if(S.tab==='email')S.unread=0;rr();refresh()}window.scrollTo(0,0)}
+function setView(v){S.view=v;$('#cand').hidden=v!=='candidate';$('#rec').hidden=v!=='rec';$('#client').hidden=v!=='client';$('#tools').hidden=v==='client';$('#vC').setAttribute('aria-pressed',v==='candidate');$('#vR').setAttribute('aria-pressed',v==='rec');$('#vL').setAttribute('aria-pressed',v==='client');syncViewUrl();if(v==='rec'){if(S.tab==='email')S.unread=0;rr();refresh()}if(v==='client')cr();window.scrollTo(0,0)}
+function syncViewUrl(){const u=new URL(location.href);if(S.view==='candidate'){u.searchParams.delete('view');u.searchParams.delete('candidate')}else{u.searchParams.set('view',S.view);if(S.view==='client')u.searchParams.set('candidate',S.clientSel);else u.searchParams.delete('candidate')}history.replaceState(null,'',u)}
 function stageChange(c,s,line){c.stage=s;c.last=now();c.note=line;mail('stage',`${c.name} moved to ${s}`,body(c,line));rr()}
 
 /* ---------- events ---------- */
@@ -517,7 +634,9 @@ const A={
   addq:()=>{S.questions.push({text:'New question',limit:120,prep:30});rr()},
   delq:v=>{S.questions.splice(+v,1);rr()},
   openmail:v=>{S.open=S.open===v?null:v;rr()},
-  digest:()=>{const lines=STAGES.map(s=>`  ${s}: ${S.cands.filter(c=>c.stage===s).length}`).join('\n');const fu=followups().map(x=>`  • ${x.c.name}: ${x.why}`).join('\n')||'  Nothing to chase.';mail('digest',`Daily pipeline digest: ${S.job.title}`,`Good morning ${S.job.recruiter.split(' ')[0]},\n\nWhere your ${S.cands.length} candidates stand:\n${lines}\n\nFollow up today:\n${fu}\n\nGTS Interview notifications`)}
+  digest:()=>{const lines=STAGES.map(s=>`  ${s}: ${S.cands.filter(c=>c.stage===s).length}`).join('\n');const fu=followups().map(x=>`  • ${x.c.name}: ${x.why}`).join('\n')||'  Nothing to chase.';mail('digest',`Daily pipeline digest: ${S.job.title}`,`Good morning ${S.job.recruiter.split(' ')[0]},\n\nWhere your ${S.cands.length} candidates stand:\n${lines}\n\nFollow up today:\n${fu}\n\nGTS Interview notifications`)},
+  clientcopy:()=>{const u=new URL(location.href);u.searchParams.set('view','client');u.searchParams.set('candidate',S.clientSel);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(u.href).then(()=>toast('Client preview link copied')).catch(()=>toast('Copy the client preview link from your address bar'));else toast('Copy the client preview link from your address bar')},
+  clientprint:()=>window.print()
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b.dataset.id)});
 document.addEventListener('change',e=>{const t=e.target;
@@ -526,6 +645,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.set){S.settings[t.dataset.set]=t.checked}
   if(t.dataset.q&&t.tagName==='SELECT'){S.questions[+t.dataset.q][t.dataset.f]=+t.value}
   if(t.id==='to'){S.settings.to=t.value.trim()||S.settings.to}
+  if(t.id==='clientCandidate'){S.clientSel=t.value;syncViewUrl();cr()}
 });
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='search'){S.search=t.value;$('#rows').innerHTML=rowsHtml()}
@@ -533,7 +653,7 @@ document.addEventListener('input',e=>{const t=e.target;
   if(t.dataset.q&&t.tagName==='TEXTAREA'){S.questions[+t.dataset.q].text=t.value}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
-rc();refresh();
+rc();refresh();if(S.view==='client')setView('client');
 }
 </script>
 </body>
